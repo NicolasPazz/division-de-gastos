@@ -1,22 +1,22 @@
-# División de gastos
+# Expense Splitter
 
-App web para dividir los gastos de una salida o viaje entre amigos: cargás quién participó y cuánto pagó cada uno, y te dice quién le tiene que transferir cuánto a quién.
+Web app to split shared expenses within a group: enter who took part and how much each person paid, and it tells you who has to transfer how much to whom.
 
-**Demo:** https://divisiondegastos.netlify.app/
+**Live demo:** https://divisiondegastos.netlify.app/
 
-## Cómo funciona
+## How it works
 
-1. Se agregan los participantes y el monto que gastó cada uno.
-2. Se calcula el promedio por persona.
-3. Quienes pagaron menos que el promedio quedan como deudores y quienes pagaron más, como acreedores.
-4. Se van emparejando el mayor deudor con el mayor acreedor, transfiriendo el mínimo entre ambos montos, hasta saldar todo. Así se llega a pocas transferencias en lugar de que todos le paguen a todos.
+1. Add the participants and the amount each one spent.
+2. The app computes the average per person.
+3. People who paid less than the average are debtors; people who paid more are creditors.
+4. The largest debtor is matched with the largest creditor, transferring the smaller of both amounts, until every balance is settled. This keeps the number of transfers low instead of everyone paying everyone.
 
-## Tecnologías
+## Tech stack
 
 - React 19 (Create React App)
-- Deploy en Netlify
+- Deployed on Netlify
 
-## Correr localmente
+## Run locally
 
 ```bash
 npm install
