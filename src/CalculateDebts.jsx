@@ -1,5 +1,8 @@
 import React from "react";
 
+// Remainders below half a cent are floating-point noise, not debts
+const EPSILON = 0.005;
+
 const CalculateDebts = ({ participants }) => {
     if (!participants || participants.length < 2) {
         return <div>No hay participantes suficientes para calcular las transacciones :(</div>;
@@ -19,9 +22,9 @@ const CalculateDebts = ({ participants }) => {
             const amountToPay = (average - p.expense);
             const amountToReceive = (p.expense - average);
 
-            if (amountToPay > 0) {
+            if (amountToPay > EPSILON) {
                 toPay.push({ ...p, amountToPay });
-            } else if (amountToReceive > 0) {
+            } else if (amountToReceive > EPSILON) {
                 toReceive.push({ ...p, amountToReceive });
             }
         });
@@ -43,8 +46,8 @@ const CalculateDebts = ({ participants }) => {
             debtor.amountToPay -= amountToTransfer;
             creditor.amountToReceive -= amountToTransfer;
 
-            if (debtor.amountToPay === 0) toPay.shift();
-            if (creditor.amountToReceive === 0) toReceive.shift();
+            if (debtor.amountToPay <= EPSILON) toPay.shift();
+            if (creditor.amountToReceive <= EPSILON) toReceive.shift();
         }
 
         return transactions;
