@@ -2,11 +2,16 @@ import React, { useState } from "react";
 
 const ParticipantForm = ({ addParticipant }) => {
   const [name, setName] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (name.trim() === "") return;
-    addParticipant(name.trim());
+    if (!addParticipant(name.trim())) {
+      setError("Ya existe un participante con ese nombre");
+      return;
+    }
+    setError("");
     setName("");
   };
 
@@ -16,9 +21,13 @@ const ParticipantForm = ({ addParticipant }) => {
         type="text"
         placeholder="Nombre del participante"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => {
+          setName(e.target.value);
+          setError("");
+        }}
       />
       <button type="submit">Agregar</button>
+      {error && <p>{error}</p>}
     </form>
   );
 };

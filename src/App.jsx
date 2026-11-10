@@ -9,7 +9,12 @@ const App = () => {
     const [participants, setParticipants] = useState([]);
 
     const addParticipant = (name) => {
+        const exists = participants.some(
+            (p) => p.name.toLowerCase() === name.toLowerCase()
+        );
+        if (exists) return false;
         setParticipants([...participants, { name, expense: 0 }]);
+        return true;
     };
 
     const removeParticipant = (index) => {
