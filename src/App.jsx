@@ -22,15 +22,12 @@ const App = () => {
         setParticipants(newParticipants);
     };
 
-    const updateExpense = (index, expense) => {
+    const updateExpense = (index, expense, input) => {
         // No permitir valores negativos
         if (expense < 0) return;
 
-        // Si el valor es 0 y se intenta disminuir más allá de 0, no hacer nada
-        if (expense === 0 && participants[index].expense === 0) return;
-
         const newParticipants = [...participants];
-        newParticipants[index].expense = expense;
+        newParticipants[index] = { ...newParticipants[index], expense, input };
         setParticipants(newParticipants);
     };
 

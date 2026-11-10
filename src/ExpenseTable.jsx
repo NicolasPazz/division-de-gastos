@@ -11,13 +11,15 @@ const ExpenseTable = ({ participants, updateExpense, removeParticipant }) => {
             return;
         }
 
-        // Eliminar el símbolo "$" y tratar de convertir el valor a número
+        // Eliminar el símbolo "$"; se acepta punto o coma como separador decimal
         value = value.replace('$', '').trim();
-        let numericValue = parseFloat(value);
+        if (!/^\d*[.,]?\d*$/.test(value)) return;
+        value = value.replace(/^0+(?=\d)/, '');
+        const numericValue = parseFloat(value.replace(',', '.'));
 
-        // Verifica si el valor es un número y si no es negativo
-        if (!isNaN(numericValue) && numericValue >= 0) {
-            updateExpense(index, numericValue);
+        // Se guarda el texto tal cual para poder seguir escribiendo decimales
+        if (!isNaN(numericValue)) {
+            updateExpense(index, numericValue, `$${value}`);
         }
     };
 
@@ -39,7 +41,7 @@ const ExpenseTable = ({ participants, updateExpense, removeParticipant }) => {
                                 <div className="expense-input-wrapper">
                                     <input
                                         type="text"
-                                        value={participant.expense === 0 ? "$0" : `$${participant.expense}`} // Mostrar $0 por defecto
+                                        value={participant.input ?? (participant.expense === 0 ? "$0" : `$${participant.expense}`)} // Mostrar $0 por defecto
                                         onChange={(e) => handleExpenseChange(index, e)}
                                     />
                                 </div>
