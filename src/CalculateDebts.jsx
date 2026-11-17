@@ -8,13 +8,13 @@ const CalculateDebts = ({ participants }) => {
         return <div>No hay participantes suficientes para calcular las transacciones :(</div>;
     }
 
-    const calculate = () => {
-        const totalExpenses = participants.reduce(
-            (sum, p) => sum + p.expense,
-            0
-        );
-        const average = totalExpenses / participants.length;
+    const totalExpenses = participants.reduce(
+        (sum, p) => sum + p.expense,
+        0
+    );
+    const average = totalExpenses / participants.length;
 
+    const calculate = () => {
         let toPay = [];
         let toReceive = [];
 
@@ -56,6 +56,7 @@ const CalculateDebts = ({ participants }) => {
     return (
         <div>
           <h3>Resultados</h3>
+          <p>Total: ${totalExpenses.toFixed(2)} | Por persona: ${average.toFixed(2)}</p>
           {calculate().length > 0 ? (
             calculate().map((transaction, index) => (
               <div key={index}>
