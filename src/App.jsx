@@ -1,12 +1,37 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 import ParticipantForm from "./ParticipantForm";
 import ExpenseTable from "./ExpenseTable";
 import CalculateDebts from "./CalculateDebts";
 import Footer from "./Footer"; // Importa el Footer
 
+const STORAGE_KEY = "participants";
+
+const loadParticipants = () => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!Array.isArray(saved)) return [];
+        return saved
+            .filter((p) => p && typeof p.name === "string" && Number.isFinite(p.expense) && p.expense >= 0)
+            .map(({ name, expense }) => ({ name, expense }));
+    } catch {
+        return [];
+    }
+};
+
 const App = () => {
-    const [participants, setParticipants] = useState([]);
+    const [participants, setParticipants] = useState(loadParticipants);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(participants.map(({ name, expense }) => ({ name, expense })))
+            );
+        } catch {
+            // Storage unavailable (private mode, quota): keep working in memory
+        }
+    }, [participants]);
 
     const addParticipant = (name) => {
         const exists = participants.some(
