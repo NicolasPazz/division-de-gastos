@@ -47,6 +47,12 @@ const App = () => {
         setParticipants(newParticipants);
     };
 
+    const clearParticipants = () => {
+        if (window.confirm("¿Borrar todos los participantes y sus gastos?")) {
+            setParticipants([]);
+        }
+    };
+
     const updateExpense = (index, expense, input) => {
         // No permitir valores negativos
         if (expense < 0) return;
@@ -74,6 +80,11 @@ const App = () => {
                     removeParticipant={removeParticipant}
                     handleExpenseChange={handleExpenseChange} // Pasa la función al componente
                 />
+            )}
+            {participants.length > 0 && (
+                <button type="button" onClick={clearParticipants}>
+                    Empezar de nuevo
+                </button>
             )}
             <CalculateDebts participants={participants} />
             <Footer /> {/* Añade el Footer */}
